@@ -1,0 +1,290 @@
+/* --- Navbar.css (Monochrome Theme Compliant) --- */
+
+/* Base styles for the navbar container */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* Ensures it stays on top of other content */
+  padding: 1rem 0;
+  
+  /* Smooth transition for background color and backdrop filter */
+  transition: background-color 0.3s ease-out, backdrop-filter 0.3s ease-out, border-bottom 0.3s ease-out;
+}
+
+/* Styles for the navbar when the page is scrolled */
+.navbar.scrolled {
+  /* This creates a "glassmorphism" effect that works perfectly with the dark theme */
+  background-color: rgba(10, 10, 10, 0.8); 
+  backdrop-filter: blur(10px); /* This creates the blur effect */
+  -webkit-backdrop-filter: blur(10px); /* For Safari compatibility */
+  border-bottom: 1px solid var(--color-border); /* Uses the theme's border color */
+}
+
+/* Inner container to align content */
+.navbar__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  /* Re-uses the global container styles for consistent width */
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Logo styling */
+.navbar__logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+/* Container for the navigation links */
+.navbar__links {
+  display: flex;
+  gap: 2.5rem; /* Space between links */
+}
+
+.navbar__links a {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease-out;
+}
+
+.navbar__links a:hover {
+  color: var(--color-text-primary);
+}
+
+/* Container for the authentication buttons */
+.navbar__auth {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Space between login and sign up */
+}
+
+/* --- Add to your Navbar.css --- */
+
+/* Container for the authenticated user's profile info */
+.navbar__profile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Style for the profile name/welcome message */
+.navbar__profile-name {
+  color: var(--color-text-primary); /* Use primary text color */
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  /* Optional: Add a subtle border or background to make it stand out */
+  /* border: 1px solid var(--color-border); */ 
+  /* border-radius: var(--border-radius-sm); */
+}
+
+/*
+--- REFINEMENT: Updated Login button styling ---
+The Login element is now a <button> in React, so we ensure the styles are reset 
+to look like a link, and add a hover effect.
+*/
+.navbar__auth-login {
+  /* Reset button styles */
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  
+  /* Inherited link styles */
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  transition: color 0.2s ease-out;
+}
+
+.navbar__auth-login:hover {
+  color: var(--color-text-primary); /* Add the hover effect back */
+}
+
+/* The Sign Up button should use the global .btn and .btn--primary classes in your HTML. */
+/* This class just provides minor adjustments for the navbar context. */
+.navbar__auth-signup {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+/* Target the buttons used as links in the navbar */
+.navbar__links button.nav-link {
+  /* 1. Remove the default browser appearance */
+  background: none; /* Remove white background */
+  background-color: transparent; /* Ensure transparency */
+  border: none; /* Remove the border/box */
+  
+  /* 2. Style them to look like the surrounding links */
+  padding: 0; /* Remove default button padding */
+  margin: 0 1rem; /* Use the same spacing as the other links */
+  cursor: pointer; /* Keep the pointer cursor */
+  
+  /* 3. Inherit text color and font from the navbar */
+  color: inherit; /* Use the main navbar text color (usually white/light) */
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit; /* If you want bold, set font-weight: 700 */
+  text-decoration: none; /* Ensure no underline on click/hover if you use :hover */
+}
+
+/* Optional: If the button is not inheriting the text color, add this */
+.navbar__links button:hover {
+  color: var(--color-primary-light); /* Example hover color */
+}
+
+/* 1. Ensure the containing div uses Flexbox for vertical alignment */
+.navbar__links {
+  display: flex;
+  align-items: center; /* This is the key line for vertical centering */
+  gap: 1.5rem; /* Use 'gap' for consistent spacing between links */
+  /* Remove padding/margin here if you were trying to use it for spacing */
+}
+
+/* 2. Apply a uniform base style to ALL elements within the links container */
+.navbar__links a,
+.navbar__links button {
+  /* Reset default element spacing */
+  margin: 0;
+  padding: 0.5rem 0.75rem; /* Apply uniform vertical padding to center text */
+  
+  /* Ensure all text uses the same properties */
+  font-size: 1rem; /* Use a consistent font size */
+  text-decoration: none;
+  line-height: 1; /* Ensure text takes up minimal vertical space */
+
+  /* Ensure buttons act like links */
+  border: none;
+  background: transparent;
+  color: inherit; /* Inherit the text color from the parent container */
+  cursor: pointer;
+}
+
+/* 3. Enhance hover feedback */
+.navbar__links a:hover,
+.navbar__links button:hover {
+  color: var(--color-primary-light); /* Or whatever your highlight color is */
+}
+
+/* Add this to your Navbar.css file */
+
+.navbar__logo {
+  /* Reset default button styles */
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  
+  /* Logo text styling */
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+  transition: color 0.2s ease-out;
+}
+
+.navbar__logo:hover {
+  color: #a3a3a3; /* A subtle hover effect */
+}
+
+
+
+
+
+
+
+
+
+
+/* --- Default Desktop Styles (Wide Screens) --- */
+.navbar__toggle {
+  display: none; /* Hide toggle button on desktop */
+}
+.navbar__links-wrapper {
+  display: flex; /* Links are side-by-side */
+  align-items: center;
+  gap: 2rem;
+}
+.navbar__auth--mobile {
+  display: none; /* Hide mobile auth buttons */
+}
+
+/* --- Mobile Styles (e.g., max-width 768px) --- */
+@media (max-width: 768px) {
+  /* 1. Show the hamburger toggle button */
+  .navbar__toggle {
+      display: block;
+      background: none;
+      border: none;
+      color: var(--color-text-primary);
+      cursor: pointer;
+      z-index: 20; /* Ensure it is above the menu */
+  }
+
+  /* 2. Hide desktop layout elements */
+  .navbar__auth--desktop {
+      display: none;
+  }
+  
+  .navbar__container {
+      justify-content: space-between; /* Push logo and toggle apart */
+  }
+
+  /* 3. The Menu Panel (Links Wrapper) */
+  .navbar__links-wrapper {
+      position: absolute;
+      top: 100%; /* Start right below the navbar */
+      left: 0;
+      width: 100%;
+      height: 0; /* Initially hidden */
+      overflow: hidden;
+      
+      /* Layout for mobile menu */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: var(--color-background); /* Match the main body background */
+      border-top: 1px solid var(--color-border);
+      transition: height 0.3s ease-in-out;
+      z-index: 10;
+      padding: 0;
+  }
+
+  /* 4. Menu open state */
+  .navbar__links-wrapper.open {
+      height: auto; /* Allow content to dictate height */
+      padding: 1rem 0;
+  }
+
+  /* 5. Link styling inside the mobile menu */
+  .navbar__links {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      text-align: center;
+      gap: 0.5rem;
+  }
+  .navbar__links a, .navbar__links button {
+      padding: 0.75rem 0;
+      width: 100%;
+  }
+  
+  /* 6. Show the mobile-specific auth buttons */
+  .navbar__auth--mobile {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 0;
+      width: 80%; /* Width for buttons */
+      gap: 0.5rem;
+  }
+}
